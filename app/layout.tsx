@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -61,6 +62,21 @@ export default function RootLayout({
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className={inter.className} suppressHydrationWarning>
         {children}
+        <Script id="portfolio-visit-alert" strategy="afterInteractive">
+          {`(function () {
+  try {
+    fetch("https://kashif001.app.n8n.cloud/webhook/portfolio-visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        page: window.location.pathname + window.location.hash,
+        referrer: document.referrer || "Direct"
+      })
+    }).catch(function () {});
+  } catch (e) {}
+})();`}
+        </Script>
       </body>
     </html>
   );
